@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pouls Eco Homes</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: #dfe7d8;
+      padding: 20px;
+    }
+
+    .container{
+      max-width: 1100px;
+      margin: auto;
+      background: #f8f8f3;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0px 10px 20px rgba(0,0,0,0.15);
+    }
+
+    /* NAVBAR */
+    header{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: #f8f8f3;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo{
+      font-size: 28px;
+      font-weight: bold;
+      color: #2f4d2c;
+    }
+
+    nav{
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a{
+      text-decoration: none;
+      color: #222;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover{
+      color: #2f4d2c;
+    }
+
+    .nav-right{
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .icon-btn{
+      border: none;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary{
+      background: #2f4d2c;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover{
+      background: #1e361b;
+    }
+
+    .btn-outline{
+      border: 2px solid #2f4d2c;
+      padding: 10px 18px;
+      border-radius: 25px;
+      background: transparent;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover{
+      background: #2f4d2c;
+      color: white;
+    }
+
+    /* HERO */
+    .hero{
+      height: 420px;
+      margin: 0 30px;
+      border-radius: 25px;
+      position: relative;
+      overflow: hidden;
+      background: url("https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=80")
+        center/cover no-repeat;
+    }
+
+    .hero-overlay{
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .hero-content{
+      position: absolute;
+      top: 90px;
+      left: 50px;
+      color: white;
+      max-width: 450px;
+      z-index: 10;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .badge{
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 15px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .hero-content h1{
+      font-size: 50px;
+      line-height: 1.1;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p{
+      margin-bottom: 25px;
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    /* SEARCH */
+    .search-bar{
+      width: 85%;
+      margin: -35px auto 40px auto;
+      background: #c7d7b5;
+      padding: 18px;
+      border-radius: 40px;
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      box-shadow: 0px 8px 15px rgba(0,0,0,0.15);
+    }
+
+    .search-bar input,
+    .search-bar select{
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px;
+      border-radius: 25px;
+    }
+
+    /* WELCOME */
+    .welcome{
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 50px;
+      margin-bottom: 60px;
+    }
+
+    .welcome-img{
+      position: relative;
+    }
+
+    .welcome-img img{
+      width: 330px;
+      border-radius: 20px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .circle-badge{
+      position: absolute;
+      bottom: -15px;
+      right: -15px;
+      background: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .welcome-text h2{
+      font-size: 30px;
+      color: #2f4d2c;
+      margin-bottom: 15px;
+    }
+
+    .welcome-text p{
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .welcome-actions{
+      display: flex;
+      gap: 12px;
+    }
+
+    /* PROPERTY SECTION */
+    .section{
+      padding: 0 50px;
+      margin-bottom: 60px;
+    }
+
+    .section-title{
+      text-align: center;
+      font-size: 25px;
+      color: #2f4d2c;
+      margin-bottom: 30px;
+    }
+
+    .cards{
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card{
+      width: 310px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover{
+      transform: translateY(-10px);
+    }
+
+    .card img{
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body{
+      padding: 15px;
+    }
+
+    .card-body h3{
+      font-size: 17px;
+      color: #2f4d2c;
+      margin-bottom: 10px;
+    }
+
+    .card-body p{
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    /* EXTRA SECTION */
+    .extra-section{
+      background: #eef3e9;
+      padding: 50px;
+      border-radius: 25px;
+      margin: 0 50px 60px 50px;
+      text-align: center;
+    }
+
+    .extra-section h2{
+      font-size: 28px;
+      color: #2f4d2c;
+    }
+
+    .extra-section p{
+      margin-top: 10px;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .location-cards{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .location-card{
+      background: white;
+      padding: 20px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .location-card:hover{
+      transform: translateY(-8px);
+    }
+
+    .location-icon{
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    /* CONTACT */
+    .contact{
+      padding: 0 50px 60px 50px;
+      text-align: center;
+    }
+
+    .contact h2{
+      color: #2f4d2c;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    form{
+      max-width: 450px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea{
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    textarea{
+      height: 120px;
+      resize: none;
+    }
+
+    /* FOOTER */
+    footer{
+      background: #1c1c1c;
+      color: white;
+      padding: 40px 50px;
+    }
+
+    .footer-box{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    footer h3{
+      color: #9bd18b;
+      margin-bottom: 12px;
+    }
+
+    footer h4{
+      margin-bottom: 10px;
+      color: #9bd18b;
+    }
+
+    footer a{
+      display: block;
+      text-decoration: none;
+      color: #ccc;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    footer a:hover{
+      color: white;
+    }
+
+    footer p{
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .copyright{
+      text-align: center;
+      margin-top: 25px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeUp {
+      from{
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0px);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px){
+      nav{
+        display: none;
+      }
+
+      .welcome{
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .welcome-actions{
+        justify-content: center;
+      }
+
+      .search-bar{
+        flex-direction: column;
+        width: 90%;
+      }
+
+      .location-cards{
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-box{
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 600px){
+      .hero-content h1{
+        font-size: 35px;
+      }
+
+      .hero-content{
+        left: 20px;
+        right: 20px;
+      }
+
+      .location-cards{
+        grid-template-columns: 1fr;
+      }
+
+      .footer-box{
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- NAVBAR -->
+    <header>
+      <h2 class="logo">Pouls</h2>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#food">Food</a>
+        <a href="#estate">Real Estate</a>
+        <a href="#couch">Couch</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn">🔍</button>
+        <button class="btn-primary" onclick="showAlert()">Getuch</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <span class="badge">🌱 Green Home</span>
+        <h1>Find Eco-Friendly Homes Easily</h1>
+        <p>
+          Explore eco-friendly modern houses with sustainable living and
+          natural design for your dream home.
+        </p>
+
+        <button class="btn-primary" onclick="showExplore()">Buygnt Bunt</button>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <div class="search-bar">
+      <input type="text" id="location" placeholder="Optionline at sale" />
+
+      <select id="city">
+        <option value="">Connectess Oigus</option>
+        <option value="Phnom Penh">Phnom Penh</option>
+        <option value="Siem Reap">Siem Reap</option>
+        <option value="Battambang">Battambang</option>
+      </select>
+
+      <select id="type">
+        <option value="">Choose Type</option>
+        <option value="Villa">Villa</option>
+        <option value="Apartment">Apartment</option>
+        <option value="House">House</option>
+      </select>
+
+      <button class="btn-primary" onclick="searchHome()">Compic !</button>
+    </div>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+      <div class="welcome-img">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80" alt="house">
+        <span class="circle-badge">🏡</span>
+      </div>
+
+      <div class="welcome-text">
+        <h2>Welcome on Treopps?</h2>
+        <p>
+          We help you find eco-friendly homes easily. Browse modern houses,
+          villas, and apartments with sustainable environment and green energy.
+        </p>
+
+        <div class="welcome-actions">
+          <button class="btn-primary" onclick="findPlace()">📍 Find Place</button>
+          <button class="btn-outline" onclick="viewMore()">View More</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPERTY SECTION -->
+    <section class="section" id="estate">
+      <h2 class="section-title">10 Whiolagy Ear Tains?</h2>
+
+      <div class="cards">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=900&q=80" alt="Eco Home">
+          <div class="card-body">
+            <h3>Weell Eco-Friendly Homes</h3>
+            <p>Beautiful eco home with green energy and nature environment.</p>
+            <button class="btn-primary" onclick="viewHouse('Eco-Friendly Home')">Learn More</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Sustainable Home">
+          <div class="card-body">
+            <h3>Sustainability Living Homes</h3>
+            <p>Modern house design with sustainable materials and comfort.</p>
+            <button class="btn-primary" onclick="viewHouse('Sustainable Home')">Agent Cards</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=900&q=80" alt="Green Villa">
+          <div class="card-body">
+            <h3>Confiabbltle Lover</h3>
+            <p>Luxury eco villa with garden and peaceful natural view.</p>
+            <button class="btn-primary" onclick="viewHouse('Luxury Villa')">Agent Cards</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRA SECTION -->
+    <section class="extra-section">
+      <h2>Popular Eco Locations</h2>
+      <p>Choose the best places for eco living with fresh air and green nature.</p>
+
+      <div class="location-cards">
+        <div class="location-card">
+          <div class="location-icon">🌲</div>
+          <h4>Forest Villa</h4>
+        </div>
+
+        <div class="location-card">
+          <div class="location-icon">🏙️</div>
+          <h4>Green City Home</h4>
+        </div>
+
+        <div class="location-card">
+          <div class="location-icon">🌾</div>
+          <h4>Farm House</h4>
+        </div>
+
+        <div class="location-card">
+          <div class="location-icon">✨</div>
+          <h4>Luxury Eco Villa</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2>Contact Us</h2>
+
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Enter your name" required>
+        <input type="email" id="email" placeholder="Enter your email" required>
+        <textarea id="message" placeholder="Write your message..." required></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-box">
+        <div>
+          <h3>Pouls</h3>
+          <p>Eco-friendly homes website UI using HTML, CSS, and JavaScript.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#estate">Estate</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div>
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Help Center</a>
+          <a href="#">Privacy</a>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <p>📍 Phnom Penh, Cambodia</p>
+          <p>📧 ecohome@gmail.com</p>
+          <p>📞 +855 123 456 789</p>
+        </div>
+      </div>
+
+      <p class="copyright">
+        © 2026 Pouls Eco Homes. All Rights Reserved.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function showAlert(){
+      alert("Welcome to Pouls Eco Homes 🌱");
+    }
+
+    function showExplore(){
+      alert("Explore Eco-Friendly Homes Now 🏡");
+    }
+
+    function searchHome(){
+      let location = document.getElementById("location").value;
+      let city = document.getElementById("city").value;
+      let type = document.getElementById("type").value;
+
+      if(location === "" && city === "" && type === ""){
+        alert("Please enter search information!");
+      }else{
+        alert("Searching: " + location + " | " + city + " | " + type);
+      }
+    }
+
+    function findPlace(){
+      alert("Finding the best eco location for you 📍");
+    }
+
+    function viewMore(){
+      alert("Showing more eco homes...");
+    }
+
+    function viewHouse(name){
+      alert("You selected: " + name);
+    }
+
+    // FORM SUBMIT
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      let name = document.getElementById("name").value;
+      alert("Thank you " + name + "! Your message has been sent successfully 😊");
+
+      document.getElementById("contactForm").reset();
+    });
+  </script>
+
+</body>
+</html>
